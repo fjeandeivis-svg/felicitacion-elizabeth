@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Cumpleaños Elizabeth</title>
+  <!-- Tipografías -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at bottom, #4b0082, #2e004d);
+      overflow: hidden;
+      color: #FFD700;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3em;
+      text-align: center;
+      margin-top: 40px;
+      color: #FFD700;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    #letter {
+      width: 80%;
+      margin: 30px auto;
+      text-align: center;
+      font-size: 1.2em;
+      color: #ffffff;
+      white-space: pre-wrap;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    .btn {
+      display: block;
+      margin: 30px auto;
+      padding: 12px 25px;
+      background: #FFD700;
+      color: #4b0082;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffffff;
+      color: #4b0082;
+    }
+
+    .star, .shooting-star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      width: 2px;
+      height: 2px;
+      animation: twinkle 2s infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Estilo iconos de coronas, corazones, velas */
+    .icon {
+      font-size: 2em;
+      margin: 0 5px;
+      display: inline-block;
+      animation: fadeIn 4s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Feliz Cumpleaños, Elizabeth 🌟</h1>
+
+  <div id="letter"></div>
+
+  <button class="btn" onclick="showBlessing()">Descubre tu bendición 🎁</button>
+
+  <div style="text-align:center; margin-top:20px;">
+    <span class="icon">👑</span>
+    <span class="icon">💖</span>
+    <span class="icon">🕯️</span>
+  </div>
+
+  <!-- Música de fondo cristiana instrumental -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <script>
+    // Crear estrellas aleatorias
+    for(let i=0; i<100; i++){
+      let star = document.createElement('div');
+      star.classList.add('star');
+      star.style.top = Math.random() * window.innerHeight + 'px';
+      star.style.left = Math.random() * window.innerWidth + 'px';
+      star.style.width = star.style.height = Math.random() * 3 + 1 + 'px';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      document.body.appendChild(star);
+    }
+
+    // Carta virtual con efecto escritura
+    const letterText = `Querida Elizabeth 💜,
+
+Hoy es un día tan especial como tú. Quiero que sepas que eres una princesa de Dios, llena de luz, amor y bendiciones. 
+Que este nuevo año de vida esté lleno de alegría, paz, crecimiento espiritual y momentos hermosos que te acerquen más a Él.
+
+Gracias por ser parte de mi vida y por permitir que la amistad y la fe nos unan. 
+Que el Señor te bendiga, te guarde y te llene de alegría hoy y siempre 🙏✨.`;
+
+    const letterDiv = document.getElementById('letter');
+    let i = 0;
+    function typeWriter() {
+      if(i < letterText.length){
+        letterDiv.innerHTML += letterText.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+      }
+    }
+    typeWriter();
+
+    // Función para el botón sorpresa
+    function showBlessing() {
+      alert("¡Elizabeth, que Dios te bendiga y te guarde siempre! 🌸💖👑 Este es tu día especial ✨");
+    }
+  </script>
+
+</body>
+</html>
